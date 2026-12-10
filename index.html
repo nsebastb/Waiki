@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3fb5">
+<title>Waiki · Money Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.37.1/dist/lib.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<style>
+:root{
+  --azul:#002a8d; --azul-2:#0a3fb5; --azul-claro:#e8eefc; --naranja:#ff7800; --naranja-2:#ff9a3d;
+  --texto:#14203d; --gris:#5b6785; --linea:#dfe5f2; --fondo:#eef2fb; --blanco:#fff;
+  --verde:#14a06f; --rojo:#e0453a; --amarillo:#f5b400;
+  --barra:84px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--texto);background:#dfe6f5;overflow:hidden}
+.app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#0a3fb5 0%,#002a8d 75%);overflow:hidden;box-shadow:0 0 40px rgba(0,42,141,.25)}
+@media (min-width:520px){.app{height:calc(100dvh - 32px);margin-top:16px;border-radius:32px}}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 18px 8px;color:#fff;position:relative;z-index:3}
+.marca{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px}
+.marca .punto{width:10px;height:10px;border-radius:50%;background:var(--naranja)}
+.marca small{font-weight:700;opacity:.75;font-size:13px}
+.firmas{font-weight:800;font-size:12px;opacity:.8}
+
+/* Escenario del avatar */
+.escenario{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 16px 0;color:#fff;min-height:0}
+.escenario::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,120,0,.33),rgba(255,120,0,0) 60%);top:20px;left:50%;transform:translateX(-50%);pointer-events:none}
+.escenario.habla::before{animation:pulso 1.2s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.55}}
+.estado{position:relative;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;font-weight:700;font-size:13px}
+.estado i{width:8px;height:8px;border-radius:50%;background:#9fb0d9;display:inline-block}
+.estado.on i{background:#39d98a;box-shadow:0 0 0 4px rgba(57,217,138,.25)}
+.estado.piensa i{background:var(--amarillo);box-shadow:0 0 0 4px rgba(245,180,0,.25)}
+.avatar{position:relative;z-index:2;width:min(78vw,330px);max-height:52vh;margin-top:4px;transition:width .45s ease,margin .45s ease}
+.avatar svg{width:100%;height:auto;max-height:52vh;display:block;overflow:visible}
+.con-hoja .avatar{width:min(36vw,150px);margin-top:0}
+.burbuja{position:relative;z-index:3;background:#fff;color:var(--texto);border-radius:18px;padding:11px 15px;font-weight:600;font-size:15px;line-height:1.35;width:100%;box-shadow:0 8px 24px rgba(0,0,0,.18);margin-top:-14px;transition:opacity .3s}
+.burbuja::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(45deg);width:14px;height:14px;background:#fff}
+.burbuja.vacia{opacity:0}
+.con-hoja .burbuja{font-size:14px;padding:9px 13px;margin-top:-6px;max-height:64px;overflow:hidden}
+
+/* Hoja inferior con las gráficas */
+.hoja{position:absolute;left:0;right:0;bottom:var(--barra);z-index:4;background:var(--fondo);border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.2);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1),height .45s;height:60%}
+.con-hoja .hoja{transform:translateY(0)}
+.hoja-tirador{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 18px 6px;cursor:pointer;border:0;background:none;width:100%;font-family:inherit}
+.hoja-tirador i{width:44px;height:5px;border-radius:99px;background:#c3cde3}
+.hoja-tirador span{font-weight:900;color:var(--azul);font-size:15px}
+.hoja-contenido{flex:1;overflow-y:auto;padding:4px 14px 16px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.tarjetas{display:flex;flex-direction:column;gap:12px}
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:14px 15px;box-shadow:0 4px 14px rgba(0,42,141,.06);animation:entra .45s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tarjeta .eti{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--naranja)}
+.tarjeta h3{margin:3px 0 10px;font-size:17px;font-weight:900;color:var(--azul);line-height:1.25}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dato{background:var(--azul-claro);border-radius:14px;padding:10px 12px}
+.dato b{display:block;font-size:20px;font-weight:900;color:var(--azul)}
+.dato span{font-size:12px;color:var(--gris);font-weight:700}
+.dato.naranja{background:#fff1e4}.dato.naranja b{color:#c85a00}
+.dato.verde{background:#e4f6ee}.dato.verde b{color:var(--verde)}
+.grafico{position:relative;height:220px;margin-top:6px}
+.lista{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lista li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#f7f9fe;font-weight:700;font-size:14px}
+.lista li em{font-style:normal;color:var(--gris);font-weight:600}
+.alerta{margin-top:10px;background:#fff1e4;border-radius:12px;padding:9px 12px;font-weight:700;color:#8a3d00;font-size:14px}
+.sub{color:var(--gris);font-weight:600;font-size:13px}
+.barra{height:12px;background:#e6ebf6;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--naranja),var(--naranja-2));border-radius:99px;transition:width 1s}
+.transcripcion{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:10px 14px}
+.transcripcion summary{font-weight:900;color:var(--azul);cursor:pointer;font-size:14px}
+.transcripcion p{margin:6px 0;font-size:13px;line-height:1.4}
+.transcripcion p b{color:var(--azul)}
+.transcripcion p.cli b{color:#c85a00}
+
+/* Sugerencias antes de empezar */
+.sugerencias{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.sugerencias span{background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:12px;border-radius:99px;padding:6px 11px}
+.en-llamada .sugerencias{display:none}
+
+/* Barra de controles fija */
+.controles{position:absolute;left:0;right:0;bottom:0;height:var(--barra);z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px env(safe-area-inset-bottom);background:var(--blanco);border-top:1px solid var(--linea)}
+button{font-family:inherit;font-weight:800;border:0;cursor:pointer;transition:transform .15s,background .2s}
+button:active{transform:scale(.95)}
+.btn-principal{flex:1;max-width:260px;height:54px;border-radius:99px;background:var(--naranja);color:#fff;font-size:17px;white-space:nowrap;padding:0 14px;min-width:0;box-shadow:0 6px 18px rgba(255,120,0,.4)}
+@media (max-width:380px){.controles{gap:10px;padding-left:12px;padding-right:12px}.btn-redondo{width:46px;height:46px}.btn-principal{font-size:15px;height:50px;padding:0 10px}}
+.btn-principal.fin{background:var(--rojo);box-shadow:0 6px 18px rgba(224,69,58,.35)}
+.btn-redondo{width:52px;height:52px;border-radius:50%;background:var(--azul-claro);color:var(--azul);display:grid;place-items:center;flex:none}
+.btn-redondo svg{width:24px;height:24px}
+.btn-redondo[aria-pressed="true"]{background:var(--azul);color:#fff}
+.btn-redondo .cuenta{position:absolute;margin:-30px 0 0 30px;background:var(--naranja);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:none;place-items:center;padding:0 4px}
+.btn-redondo.tiene .cuenta{display:grid}
+.texto-libre{position:absolute;left:0;right:0;bottom:var(--barra);z-index:6;display:none;gap:8px;padding:10px 12px;background:var(--blanco);border-top:1px solid var(--linea)}
+.texto-libre.on{display:flex}
+.texto-libre input{flex:1;border:1px solid var(--linea);border-radius:99px;padding:12px 16px;font-family:inherit;font-size:16px}
+.texto-libre button{padding:0 18px;border-radius:99px;background:var(--naranja);color:#fff;font-size:15px}
+.pie{position:relative;z-index:2;color:rgba(255,255,255,.55);font-size:11px;text-align:center;margin:auto 0 calc(var(--barra) + 8px)}
+.con-hoja .pie{display:none}
+
+/* Animaciones del avatar */
+#av-cuerpo{transform-origin:200px 520px;animation:respira 4s ease-in-out infinite}
+@keyframes respira{50%{transform:translateY(-4px)}}
+#av-cabeza{transform-origin:200px 300px;transition:transform .5s ease}
+.escucha #av-cabeza{transform:rotate(-4deg)}
+.piensa #av-cabeza{transform:rotate(3deg) translateY(-2px)}
+#av-ojos{transform-origin:200px 214px}
+.parpadea #av-ojos{animation:parpadeo .18s ease-in-out}
+@keyframes parpadeo{50%{transform:scaleY(.08)}}
+.piensa #av-pupilas{transform:translate(4px,-5px)}
+#av-pupilas{transition:transform .4s}
+#av-brazo{transform-origin:292px 392px;transform:rotate(0deg);transition:transform .4s}
+.saluda #av-brazo{animation:saludo 1.8s ease-in-out}
+@keyframes saludo{0%{transform:rotate(0)}15%{transform:rotate(-150deg)}30%{transform:rotate(-125deg)}45%{transform:rotate(-155deg)}60%{transform:rotate(-125deg)}75%{transform:rotate(-150deg)}100%{transform:rotate(0)}}
+#av-boca-sonrisa,#av-boca-feliz{transition:opacity .25s}
+#av-boca-feliz{opacity:0}
+.feliz #av-boca-feliz{opacity:1}
+.feliz #av-boca-sonrisa{opacity:0}
+#av-mejillas{transition:opacity .3s;opacity:.45}
+.feliz #av-mejillas{opacity:.85}
+#av-cejas{transition:transform .3s;transform-origin:200px 190px}
+.feliz #av-cejas{transform:translateY(-4px)}
+.piensa #av-cejas{transform:translateY(-3px) rotate(-3deg)}
+#av-puntos{opacity:0;transition:opacity .3s}
+.piensa #av-puntos{opacity:1}
+#av-puntos circle{animation:puntos 1s infinite}
+#av-puntos circle:nth-child(2){animation-delay:.15s}
+#av-puntos circle:nth-child(3){animation-delay:.3s}
+@keyframes puntos{50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="marca"><span class="punto"></span>Waiki <small>Money Buddy</small></div>
+    <div class="firmas">BCP · NTT DATA</div>
+  </header>
+
+  <section class="escenario" id="escenario">
+    <div class="estado" id="estado"><i></i><span id="estado-txt">Lista para conversar</span></div>
+    <div class="avatar" id="avatar" aria-label="Waiki, tu Money Buddy">
+      <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <g id="av-cuerpo">
+          <!-- cabello de atrás -->
+          <path d="M112 236c-8-88 34-150 92-152 62-2 102 50 94 140-2 30 8 64 26 92-28 20-70 16-92-2l-94 0c-22 18-64 20-88 0 22-24 64-40 62-78z" fill="#2b1a14"/>
+          <!-- cuello -->
+          <path d="M176 300h48v46c0 12-48 12-48 0z" fill="#c98a62"/>
+          <!-- torso -->
+          <path d="M84 520c0-104 46-168 116-170 70 2 116 66 116 170z" fill="#ff7800"/>
+          <path d="M172 352l28 52 28-52c-10-4-46-4-56 0z" fill="#fff"/>
+          <path d="M172 352l-24 22 34 60 18-30zM228 352l24 22-34 60-18-30z" fill="#e86a00"/>
+          <circle cx="146" cy="440" r="14" fill="#002a8d"/>
+          <text x="146" y="446" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="#fff">W</text>
+          <!-- brazo izquierdo (quieto) -->
+          <path d="M104 400c-20 30-26 70-20 120h40c-4-44 0-76 12-100z" fill="#e86a00"/>
+          <!-- brazo derecho (saluda) -->
+          <g id="av-brazo">
+            <path d="M286 384c26 20 36 60 32 136h-40c2-50-2-84-14-106z" fill="#e86a00"/>
+            <circle cx="300" cy="520" r="0" fill="none"/>
+            <g transform="translate(298 506)">
+              <ellipse cx="0" cy="0" rx="18" ry="20" fill="#c98a62"/>
+              <path d="M-14 -12c-2-14 4-22 8-22s6 8 6 18M-2 -16c0-16 4-24 8-24s6 10 6 22M8 -12c2-12 6-18 10-16s4 10 2 20" fill="#c98a62"/>
+            </g>
+          </g>
+          <!-- cabeza -->
+          <g id="av-cabeza">
+            <ellipse cx="200" cy="216" rx="84" ry="96" fill="#d99a70"/>
+            <ellipse cx="118" cy="226" rx="12" ry="18" fill="#c98a62"/>
+            <ellipse cx="282" cy="226" rx="12" ry="18" fill="#c98a62"/>
+            <circle cx="117" cy="244" r="5" fill="#ff7800"/>
+            <circle cx="283" cy="244" r="5" fill="#ff7800"/>
+            <!-- flequillo -->
+            <path d="M114 196c4-70 54-104 104-98 50 6 78 44 70 104-26-6-50-24-62-50-22 30-62 44-112 44z" fill="#2b1a14"/>
+            <path d="M226 104c18-26 54-30 70-14-4 18-26 30-50 30z" fill="#2b1a14"/>
+            <g id="av-cejas" stroke="#2b1a14" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M150 182q18-10 34 0"/>
+              <path d="M216 182q18-10 34 0"/>
+            </g>
+            <g id="av-ojos">
+              <ellipse cx="168" cy="214" rx="14" ry="16" fill="#fff"/>
+              <ellipse cx="232" cy="214" rx="14" ry="16" fill="#fff"/>
+              <g id="av-pupilas">
+                <circle cx="170" cy="216" r="9" fill="#2b1a14"/>
+                <circle cx="234" cy="216" r="9" fill="#2b1a14"/>
+                <circle cx="173" cy="212" r="3" fill="#fff"/>
+                <circle cx="237" cy="212" r="3" fill="#fff"/>
+              </g>
+            </g>
+            <g id="av-mejillas" fill="#ff8a6a">
+              <ellipse cx="148" cy="248" rx="14" ry="8"/>
+              <ellipse cx="252" cy="248" rx="14" ry="8"/>
+            </g>
+            <path d="M196 232q4 14 8 0" stroke="#b5764f" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- bocas -->
+            <path id="av-boca-sonrisa" d="M180 266q20 16 40 0" stroke="#8a2e1d" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path id="av-boca-feliz" d="M174 262q26 30 52 0z" fill="#8a2e1d" stroke="#8a2e1d" stroke-width="3" stroke-linejoin="round"/>
+            <g id="av-boca-habla" opacity="0">
+              <ellipse id="av-boca-abierta" cx="200" cy="270" rx="16" ry="4" fill="#6e1f14"/>
+              <ellipse cx="200" cy="276" rx="9" ry="3" fill="#ff8a8a" id="av-lengua"/>
+            </g>
+          </g>
+          <!-- puntos de pensar -->
+          <g id="av-puntos" fill="#fff">
+            <circle cx="316" cy="118" r="7"/>
+            <circle cx="338" cy="100" r="7"/>
+            <circle cx="360" cy="82" r="7"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="burbuja" id="burbuja">Hola, soy Waiki. Toca el botón para conversar conmigo.</div>
+    <div class="sugerencias"><span>¿En qué se me va el dinero?</span><span>¿Cómo voy los próximos meses?</span><span>Quiero ahorrar para un viaje</span></div>
+    <div class="pie">Demo de NTT DATA para BCP. Datos ficticios.</div>
+  </section>
+
+  <section class="hoja" id="hoja" aria-label="Lo que Waiki te muestra">
+    <button class="hoja-tirador" id="hoja-tirador" type="button"><i></i><span>Lo que Waiki te muestra</span></button>
+    <div class="hoja-contenido">
+      <div class="tarjetas" id="tarjetas"></div>
+      <details class="transcripcion" id="transcripcion" hidden><summary>Ver la conversación</summary><div id="transcripcion-lineas"></div></details>
+    </div>
+  </section>
+
+  <form class="texto-libre" id="form-texto">
+    <input id="input-texto" placeholder="Escríbele a Waiki…" autocomplete="off" enterkeyhint="send">
+    <button type="submit">Enviar</button>
+  </form>
+
+  <nav class="controles">
+    <button class="btn-redondo" id="btn-texto" type="button" aria-pressed="false" aria-label="Escribir" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 15h10"/></svg>
+    </button>
+    <button class="btn-principal" id="btn-llamar" type="button">Hablar con Waiki</button>
+    <button class="btn-redondo" id="btn-graficos" type="button" aria-label="Ver gráficos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span class="cuenta" id="cuenta">0</span>
+    </button>
+    <button class="btn-redondo" id="btn-mic" type="button" aria-pressed="false" aria-label="Silenciar micrófono" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+  </nav>
+</div>
+
+<script>
+/* ===== Configuración ===== */
+const CONFIG = {
+  AGENT_ID: 'agent_2401m5ca1ye2fbh9p3ck6jd3p7nz',
+  // Backend de datos de la demo. La página lo consulta solo para dibujar las gráficas.
+  BACKEND_URL: 'https://kvillaco.app.n8n.cloud/webhook/moneybuddy',
+  // Cliente de la demo cuando se entra sin número (Nacho).
+  TELEFONO: '+34689820774',
+};
+
+const $ = (id) => document.getElementById(id);
+const escenario = $('escenario');
+const app = $('app');
+let nTarjetas = 0;
+function hoja(abrir) { app.classList.toggle('con-hoja', abrir); }
+const soles = (n) => 'S/ ' + Number(n || 0).toLocaleString('es-PE', { maximumFractionDigits: 0 });
+const ETIQUETAS = {
+  consultar_cliente: 'Revisando tu perfil…', registrar_consentimiento: 'Guardando tu permiso…',
+  consultar_movimientos: 'Revisando tus movimientos…', consultar_proyeccion: 'Proyectando tus próximos meses…',
+  simular_ahorro: 'Simulando tu ahorro…', simular_credito: 'Simulando el crédito…',
+  crear_meta_ahorro: 'Creando tu Wardadito…', ajustar_meta: 'Ajustando tu Wardadito…',
+  cancelar_cargo_recurrente: 'Cancelando el cobro…', consultar_bitacora: 'Revisando lo que hice por ti…',
+  gestionar_mandato: 'Revisando tu mandato…', delegar_encargo: 'Dejando el encargo…',
+  transferir_asesor: 'Preparando tu caso para el asesor…', guardar_memoria: null, mostrar_grafico: null, verificar_whatsapp: 'Revisando WhatsApp…',
+};
+
+/* ===== Avatar ===== */
+const Avatar = {
+  estados: new Set(),
+  set(cls, on) { escenario.classList.toggle(cls, on); },
+  saluda() { this.set('saluda', false); void escenario.offsetWidth; this.set('saluda', true); clearTimeout(this._s); this._s = setTimeout(() => this.set('saluda', false), 1900); },
+  feliz(ms = 2600) { this.set('feliz', true); clearTimeout(this._f); this._f = setTimeout(() => this.set('feliz', false), ms); },
+  piensa(on) { this.set('piensa', on); },
+  escucha(on) { this.set('escucha', on); },
+  habla(on) { this.set('habla', on); },
+  parpadeo() { this.set('parpadea', true); setTimeout(() => this.set('parpadea', false), 200); setTimeout(() => this.parpadeo(), 2500 + Math.random() * 3500); },
+};
+Avatar.parpadeo();
+
+const bocaHabla = $('av-boca-habla'), bocaAbierta = $('av-boca-abierta'), lengua = $('av-lengua');
+const bocaSonrisa = $('av-boca-sonrisa'), bocaFeliz = $('av-boca-feliz');
+let volumen = () => 0;
+function animarBoca() {
+  const v = Math.min(1, (volumen() || 0) * 3.2);
+  const abierta = v > 0.04;
+  bocaHabla.setAttribute('opacity', abierta ? 1 : 0);
+  bocaSonrisa.style.opacity = abierta ? 0 : '';
+  bocaFeliz.style.opacity = abierta ? 0 : '';
+  bocaAbierta.setAttribute('ry', (4 + v * 16).toFixed(1));
+  bocaAbierta.setAttribute('rx', (14 + v * 5).toFixed(1));
+  lengua.setAttribute('cy', (272 + v * 10).toFixed(1));
+  requestAnimationFrame(animarBoca);
+}
+requestAnimationFrame(animarBoca);
+
+function burbuja(texto) {
+  const b = $('burbuja');
+  if (!texto) { b.classList.add('vacia'); return; }
+  b.textContent = texto.length > 220 ? texto.slice(0, 217) + '…' : texto;
+  b.classList.remove('vacia');
+}
+function estado(txt, tipo) {
+  $('estado-txt').textContent = txt;
+  $('estado').className = 'estado' + (tipo ? ' ' + tipo : '');
+}
+function transcribir(quien, texto) {
+  $('transcripcion').hidden = false; const t = $('transcripcion-lineas');
+  const p = document.createElement('p'); if (quien !== 'Waiki') p.className = 'cli';
+  p.innerHTML = '<b></b> '; p.querySelector('b').textContent = quien + ':'; p.append(texto);
+  t.append(p);
+}
+function reaccionar(texto) {
+  const t = texto.toLowerCase();
+  if (/^(¡\s*)?(hola|buen[oa]s)|bienvenid|te estaba esperando|qué bueno que/.test(t)) Avatar.saluda();
+  if (/un gusto|aquí estoy cuando|hasta pronto|nos vemos/.test(t)) { Avatar.saluda(); Avatar.feliz(3000); }
+  if (/listo|excelente|buenísimo|qué bien|lo lograste|felicit|perfecto|ya quedó|llegas antes/.test(t)) Avatar.feliz();
+  else if (/tranquil|lo armamos juntos|no te preocupes/.test(t)) Avatar.feliz(1800);
+}
+
+/* ===== Tarjetas y gráficas ===== */
+const graficos = [];
+function tarjeta(eti, titulo, html) {
+  const d = document.createElement('div'); d.className = 'tarjeta';
+  d.innerHTML = '<div class="eti"></div><h3></h3>' + html;
+  d.querySelector('.eti').textContent = eti; d.querySelector('h3').textContent = titulo;
+  const cont = $('tarjetas'); cont.prepend(d); cont.parentElement.scrollTop = 0;
+  nTarjetas++; $('cuenta').textContent = nTarjetas; $('btn-graficos').classList.add('tiene'); hoja(true);
+  while (cont.children.length > 4) { const ult = cont.lastElementChild; ult.querySelectorAll('canvas').forEach((c) => graficos.find((g) => g.canvas === c)?.destroy()); ult.remove(); }
+  return d;
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PALETA = ['#002a8d', '#ff7800', '#2f6fe0', '#ffb36b', '#7fa2ef', '#14a06f', '#9aa6c4'];
+const nombreCat = (c) => ({ vivienda: 'Vivienda', supermercado: 'Supermercado', delivery: 'Delivery', restaurantes: 'Restaurantes', transporte: 'Transporte', servicios: 'Servicios', suscripciones: 'Suscripciones', ropa_y_compras: 'Ropa y compras', entretenimiento: 'Entretenimiento', salud: 'Salud', educacion: 'Educación', otros: 'Otros', eventos: 'Eventos', efectivo: 'Efectivo', comisiones: 'Comisiones', negocio: 'Negocio', ahorro_informal: 'Ahorro informal' }[c] || c);
+
+function chart(canvas, cfg) {
+  if (!window.Chart) return;
+  cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { family: 'Nunito', weight: 700 } } } } }, cfg.options || {});
+  graficos.push(new Chart(canvas, cfg));
+}
+
+const Render = {
+  consultar_movimientos(r) {
+    const cats = r.por_categoria || [];
+    const subs = (r.hallazgos || []).find((h) => h.tipo === 'suscripciones_por_revisar');
+    const otros = (r.hallazgos || []).filter((h) => h.detalle && h.tipo !== 'suscripciones_por_revisar');
+    const d = tarjeta('Radiografía de gastos', 'Así se fue tu dinero · ' + (r.periodo || ''),
+      '<div class="fila"><div class="dato"><b>' + soles(r.total_gastos) + '</b><span>Gastos del periodo</span></div>' +
+      (r.total_ingresos ? '<div class="dato verde"><b>' + soles(r.total_ingresos) + '</b><span>Ingresos</span></div>' : '') +
+      (subs ? '<div class="dato naranja"><b>' + soles(subs.total_mensual) + '</b><span>' + esc(subs.cantidad) + ' suscripciones al mes</span></div>' : '') + '</div>' +
+      '<div class="grafico"><canvas></canvas></div>' +
+      (otros.length ? otros.slice(0, 2).map((h) => '<div class="alerta">' + esc(h.detalle) + '</div>').join('') : ''));
+    chart(d.querySelector('canvas'), { type: 'doughnut', data: { labels: cats.map((c) => nombreCat(c.categoria)), datasets: [{ data: cats.map((c) => c.monto), backgroundColor: PALETA, borderWidth: 2 }] }, options: { cutout: '62%', plugins: { legend: { position: 'bottom', labels: { font: { family: 'Nunito', weight: 700 } } }, tooltip: { callbacks: { label: (x) => ' ' + x.label + ': ' + soles(x.raw) } } } } });
+  },
+  consultar_proyeccion(r) {
+    const ms = r.meses || [];
+    const d = tarjeta('Tus próximos meses', 'Cuánto te queda libre cada mes',
+      '<div class="fila"><div class="dato"><b>' + soles(r.libre_promedio_sin_plan) + '</b><span>Libre al mes, sin plan</span></div>' +
+      (r.ahorro_mensual_con_plan ? '<div class="dato verde"><b>' + soles(r.ahorro_mensual_con_plan) + '</b><span>Podrías ahorrar con plan</span></div>' : '') + '</div>' +
+      '<div class="grafico"><canvas></canvas></div>' +
+      ((r.gratificaciones_proximas || []).length ? '<div class="alerta">Se viene tu gratificación: ' + esc(r.gratificaciones_proximas.join(' · ')) + '</div>' : ''));
+    chart(d.querySelector('canvas'), { type: 'bar', data: { labels: ms.map((m) => String(m.mes).split(' ')[0]), datasets: [{ label: 'Libre del mes', data: ms.map((m) => m.libre_sin_plan), backgroundColor: ms.map((m) => m.libre_sin_plan < 0 ? '#e0453a' : m.gratificacion > 0 ? '#14a06f' : m.estado === 'mes ajustado' ? '#ffb36b' : '#002a8d'), borderRadius: 8 }] }, options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => ' ' + soles(x.raw) } } }, scales: { y: { ticks: { callback: (v) => soles(v) } } } } });
+  },
+  simular_ahorro(r) {
+    if (r._texto) return Render._simTexto(r._texto);
+    const sin = r.sin_plan || {}, con = r.con_plan || {};
+    const avance = r.monto_objetivo ? Math.min(100, Math.round((r.ahorro_actual || 0) / r.monto_objetivo * 100)) : 0;
+    const d = tarjeta('Simulación de ahorro', (r.meta || 'Tu meta') + ' · ' + soles(r.monto_objetivo),
+      '<div class="fila"><div class="dato"><b>' + (sin.meses ? sin.meses + ' meses' : 'Sin margen') + '</b><span>Sin plan' + (sin.llega ? ' · llegas ' + esc(sin.llega) : '') + '</span></div>' +
+      '<div class="dato verde"><b>' + (con.meses ? con.meses + ' meses' : '-') + '</b><span>Con plan · ' + soles(con.ahorro_mensual) + ' al mes' + (con.llega ? ' · ' + esc(con.llega) : '') + '</span></div></div>' +
+      '<div class="barra"><i style="width:' + avance + '%"></i></div><span class="sub">Llevas ' + soles(r.ahorro_actual) + ' de ' + soles(r.monto_objetivo) + '</span>' +
+      '<div class="grafico" style="height:180px"><canvas></canvas></div>');
+    chart(d.querySelector('canvas'), { type: 'bar', data: { labels: ['Sin plan', 'Con plan'], datasets: [{ data: [sin.meses || 0, con.meses || 0], backgroundColor: ['#9aa6c4', '#ff7800'], borderRadius: 10 }] }, options: { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => ' ' + x.raw + ' meses' } } } } });
+  },
+  _simTexto(t) {
+    const montos = (t.match(/S\/\s?[\d.,]+/g) || []).map((x) => Number(x.replace(/[^\d.]/g, '')));
+    const llega = (t.match(/llega(?:ría)?\s+(.*)$/i) || [])[1] || '';
+    const meta = (t.match(/Simulación de (.*?) por S\//i) || [])[1] || 'Tu meta';
+    tarjeta('Simulación de ahorro', meta + ' · ' + soles(montos[0]),
+      '<div class="fila"><div class="dato"><b>' + soles(montos[0]) + '</b><span>Tu meta</span></div>' +
+      (montos[1] ? '<div class="dato naranja"><b>' + soles(montos[1]) + '</b><span>Ahorro al mes</span></div>' : '') +
+      (llega ? '<div class="dato verde"><b>' + esc(llega.replace(/^a /, '')) + '</b><span>Llegas</span></div>' : '') + '</div>');
+  },
+  simular_credito(r) {
+    if (r._texto) {
+      const cuotas = [...r._texto.matchAll(/cuota de S\/\s?([\d.,]+)/g)].map((m) => Number(m[1].replace(/[^\d.]/g, '')));
+      const precio = Number(((r._texto.match(/por S\/\s?([\d.,]+)/) || [])[1] || '0').replace(/[^\d.]/g, ''));
+      r = { precio, escenario_a_compra_hoy: { cuota_mensual: cuotas.length > 1 ? cuotas[0] : null }, escenario_b_ahorra_primero: { cuota_mensual: cuotas[cuotas.length - 1] } };
+    }
+    const A = r.escenario_a_compra_hoy || {}, B = r.escenario_b_ahorra_primero || {};
+    const d = tarjeta('Simulación de crédito', 'Comprar hoy o ahorrar primero · ' + soles(r.precio),
+      '<div class="fila"><div class="dato"><b>' + (A.cuota_mensual ? soles(A.cuota_mensual) : 'No viable') + '</b><span>Cuota si compras hoy' + (A.tea_referencial ? ' · TEA ' + esc(A.tea_referencial) : '') + '</span></div>' +
+      '<div class="dato verde"><b>' + soles(B.cuota_mensual) + '</b><span>Cuota si ahorras primero' + (B.meses_ahorrando ? ' ' + B.meses_ahorrando + ' meses' : '') + '</span></div></div>' +
+      '<div class="grafico" style="height:180px"><canvas></canvas></div><p class="sub">Cifras referenciales. La evaluación final la hace un asesor.</p>');
+    chart(d.querySelector('canvas'), { type: 'bar', data: { labels: ['Comprar hoy', 'Ahorrar primero'], datasets: [{ data: [A.cuota_mensual || 0, B.cuota_mensual || 0], backgroundColor: ['#002a8d', '#14a06f'], borderRadius: 10 }] }, options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => ' ' + soles(x.raw) + ' al mes' } } }, scales: { y: { ticks: { callback: (v) => soles(v) } } } } });
+  },
+  metas(r) {
+    const ms = (r.metas || []).filter((m) => m.estado !== 'cerrada');
+    if (!ms.length) return;
+    tarjeta('Tus Wardaditos', ms.length === 1 ? ms[0].nombre : 'Tus metas de ahorro',
+      ms.map((m) => { const p = m.monto_objetivo ? Math.min(100, Math.round((m.ahorro_actual || 0) / m.monto_objetivo * 100)) : 0;
+        return '<div style="margin-bottom:12px"><b>' + esc(m.nombre) + '</b> <em class="sub">' + esc(m.estado || '') + '</em><div class="barra"><i style="width:' + Math.max(p, 3) + '%"></i></div><span class="sub">' + soles(m.ahorro_actual) + ' de ' + soles(m.monto_objetivo) + ' · ' + soles(m.ahorro_mensual) + ' al mes' + (m.fecha_objetivo ? ' · meta: ' + esc(m.fecha_objetivo) : '') + '</span></div>'; }).join(''));
+    Avatar.feliz();
+  },
+  bitacora(r, filtro) {
+    let regs = r.registros || [];
+    if (filtro) regs = regs.filter((x) => filtro.test(String(x.que_hizo || '')));
+    if (!regs.length) return;
+    tarjeta('Lo que hice por ti', filtro ? 'Listo, quedó hecho' : 'Últimas acciones',
+      '<ul class="lista">' + regs.slice(0, filtro ? 1 : 4).map((x) => '<li><span>' + esc(x.que_hizo) + '</span><em>' + esc(String(x.fecha || '').slice(11) || '') + '</em></li>').join('') + '</ul>');
+  },
+  grafico(p) {
+    const etiquetas = String(p.etiquetas || '').split('|').map((s) => s.trim()).filter(Boolean);
+    const valores = String(p.valores || '').split('|').map((s) => {
+      let x = String(s).trim().replace(/[^\d.,-]/g, '');
+      if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(x)) x = x.replace(/,/g, '');
+      else x = x.replace(',', '.');
+      return Number(x);
+    });
+    if (!etiquetas.length || etiquetas.length !== valores.length || valores.some((v) => !isFinite(v))) { console.warn('mostrar_grafico: datos que no cuadran', p); return false; }
+    const enMeses = /mes/i.test(p.unidad || '');
+    const fmt = (v) => enMeses ? v + (v === 1 ? ' mes' : ' meses') : soles(v);
+    const tipo = String(p.tipo || 'barras').toLowerCase();
+    const d = tarjeta('Waiki te muestra', p.titulo || 'Tu gráfico', '<div class="grafico"><canvas></canvas></div>' + (p.nota ? '<div class="alerta">' + esc(p.nota) + '</div>' : ''));
+    const cv = d.querySelector('canvas');
+    if (tipo === 'dona') {
+      chart(cv, { type: 'doughnut', data: { labels: etiquetas, datasets: [{ data: valores, backgroundColor: PALETA, borderWidth: 2 }] }, options: { cutout: '62%', plugins: { legend: { position: 'bottom', labels: { font: { family: 'Nunito', weight: 700 } } }, tooltip: { callbacks: { label: (x) => ' ' + x.label + ': ' + fmt(x.raw) } } } } });
+    } else if (tipo === 'linea') {
+      chart(cv, { type: 'line', data: { labels: etiquetas, datasets: [{ data: valores, borderColor: '#ff7800', backgroundColor: 'rgba(255,120,0,.15)', fill: true, tension: .35, pointRadius: 5, pointBackgroundColor: '#002a8d' }] }, options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => ' ' + fmt(x.raw) } } }, scales: { y: { ticks: { callback: (v) => fmt(v) } } } } });
+    } else {
+      const comp = tipo === 'comparacion';
+      chart(cv, { type: 'bar', data: { labels: etiquetas, datasets: [{ data: valores, backgroundColor: comp ? ['#9aa6c4', '#ff7800', '#14a06f', '#002a8d'] : PALETA, borderRadius: 10 }] }, options: { indexAxis: comp ? 'y' : 'x', plugins: { legend: { display: false }, tooltip: { callbacks: { label: (x) => ' ' + fmt(x.raw) } } }, scales: { [comp ? 'x' : 'y']: { ticks: { callback: (v) => fmt(v) } } } } });
+    }
+    Avatar.feliz(1800);
+    return true;
+  },
+  asesor() {
+    tarjeta('Te conecto', 'Tu caso va con un asesor', '<p class="sub">El asesor recibe el motivo y el resumen de esta conversación. No tendrás que repetir nada.</p>');
+  },
+};
+
+/* ===== Datos: del agente o del backend de la demo ===== */
+async function backend(accion, extra) {
+  const res = await fetch(CONFIG.BACKEND_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ accion, telefono: CONFIG.TELEFONO, canal: 'web' }, extra || {})) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const j = await res.json();
+  return j.response || j;
+}
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+const yaMostrado = new Set();
+
+async function mostrarPorHerramienta(nombre, resultado) {
+  try {
+    if (nombre === 'consultar_movimientos') Render.consultar_movimientos(resultado || await backend('consultar_movimientos', { periodo: 'ultimo_mes' }));
+    else if (nombre === 'consultar_proyeccion') Render.consultar_proyeccion(resultado || await backend('consultar_proyeccion', { meses: 6 }));
+    else if (nombre === 'simular_ahorro' || nombre === 'simular_credito') {
+      if (resultado && (resultado.con_plan || resultado.escenario_b_ahorra_primero)) return Render[nombre](resultado);
+      await espera(1500);
+      const b = await backend('consultar_bitacora');
+      const reg = (b.registros || []).find((x) => /^Simulación de (crédito)?/i.test(x.que_hizo || '') && (nombre === 'simular_credito') === /crédito/i.test(x.que_hizo));
+      if (reg) Render[nombre]({ _texto: reg.que_hizo });
+    } else if (nombre === 'crear_meta_ahorro' || nombre === 'ajustar_meta') {
+      await espera(1500); Render.metas(await backend('consultar_cliente'));
+    } else if (nombre === 'cancelar_cargo_recurrente' || nombre === 'delegar_encargo' || nombre === 'gestionar_mandato') {
+      await espera(1500); Render.bitacora(await backend('consultar_bitacora'), /cancel|bloque|encargo|mandato|vigil|alerta|ahorro autom/i);
+    } else if (nombre === 'consultar_bitacora') Render.bitacora(resultado || await backend('consultar_bitacora'));
+    else if (nombre === 'transferir_asesor') Render.asesor();
+  } catch (e) {
+    console.warn('No se pudieron traer los datos para', nombre, e);
+  }
+}
+
+/* ===== Conversación ===== */
+let conv = null, micMuted = false;
+const pendientes = new Map();
+
+async function iniciar() {
+  const btn = $('btn-llamar');
+  btn.disabled = true; estado('Conectando…');
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true });
+    conv = await ElevenLabsClient.Conversation.startSession({
+      agentId: CONFIG.AGENT_ID,
+      connectionType: 'webrtc',
+      clientTools: {
+        mostrar_grafico: (p) => (Render.grafico(p || {}) ? 'Gráfico mostrado en pantalla.' : 'No se pudo mostrar el gráfico: las etiquetas y los valores no cuadran.'),
+      },
+      onConnect: () => { estado('Conectada', 'on'); Avatar.saluda(); app.classList.add('en-llamada'); btn.textContent = 'Terminar'; btn.classList.add('fin'); btn.disabled = false; $('btn-mic').hidden = false; $('btn-texto').hidden = false; },
+      onDisconnect: () => terminarUI(),
+      onError: (e) => { console.error(e); estado('Hubo un problema de conexión'); },
+      onModeChange: ({ mode }) => { const habla = mode === 'speaking'; Avatar.habla(habla); Avatar.escucha(!habla); if (!habla && !pendientes.size) estado('Te escucho', 'on'); if (habla) estado('Waiki está hablando', 'on'); },
+      onMessage: ({ source, message }) => {
+        if (!message) return;
+        if (source === 'ai') { burbuja(message); transcribir('Waiki', message); reaccionar(message); }
+        else transcribir('Tú', message);
+      },
+      onAgentToolRequest: (t) => {
+        const etq = ETIQUETAS[t.tool_name];
+        if (etq === null) return;
+        pendientes.set(t.tool_call_id, t.tool_name);
+        Avatar.piensa(true); estado(etq || 'Un momentito…', 'piensa');
+      },
+      onAgentToolResponse: (t) => {
+        pendientes.delete(t.tool_call_id);
+        if (!pendientes.size) { Avatar.piensa(false); estado('Conectada', 'on'); }
+        if (t.is_error || yaMostrado.has(t.tool_call_id + (t.full_tool_result ? 'f' : ''))) return;
+        let resultado = null;
+        if (t.full_tool_result) { try { const j = JSON.parse(t.full_tool_result); resultado = j.response || j; } catch (e) {} }
+        if (resultado) { yaMostrado.add(t.tool_call_id + 'f'); yaMostrado.add(t.tool_call_id); return mostrarPorHerramienta(t.tool_name, resultado); }
+        yaMostrado.add(t.tool_call_id);
+        setTimeout(() => { if (!yaMostrado.has(t.tool_call_id + 'f')) mostrarPorHerramienta(t.tool_name, null); }, 300);
+      },
+    });
+    volumen = () => { try { return conv.getOutputVolume(); } catch (e) { return 0; } };
+  } catch (e) {
+    console.error(e);
+    estado(/Permission|NotAllowed/i.test(String(e)) ? 'Necesito permiso para usar tu micrófono' : 'No pude conectarme. Intenta de nuevo');
+    btn.disabled = false;
+  }
+}
+function terminarUI() {
+  conv = null; volumen = () => 0; pendientes.clear();
+  Avatar.habla(false); Avatar.piensa(false); Avatar.escucha(false);
+  estado('Conversación terminada'); burbuja('');
+  const btn = $('btn-llamar'); btn.textContent = 'Hablar con Waiki'; btn.classList.remove('fin'); btn.disabled = false;
+  $('btn-mic').hidden = true; $('btn-texto').hidden = true; $('form-texto').classList.remove('on'); app.classList.remove('en-llamada');
+}
+$('btn-llamar').onclick = async () => { if (conv) { await conv.endSession(); terminarUI(); } else iniciar(); };
+$('btn-mic').onclick = () => { micMuted = !micMuted; conv?.setMicMuted(micMuted); $('btn-mic').setAttribute('aria-pressed', micMuted); $('btn-mic').setAttribute('aria-label', micMuted ? 'Activar micrófono' : 'Silenciar micrófono'); };
+$('btn-graficos').onclick = () => hoja(!app.classList.contains('con-hoja'));
+$('hoja-tirador').onclick = () => hoja(false);
+$('btn-texto').onclick = () => { const on = $('form-texto').classList.toggle('on'); $('btn-texto').setAttribute('aria-pressed', on); if (on) $('input-texto').focus(); };
+$('form-texto').onsubmit = (e) => { e.preventDefault(); const v = $('input-texto').value.trim(); if (!v || !conv) return; conv.sendUserMessage(v); transcribir('Tú', v); $('input-texto').value = ''; };
+
+/* ===== Modo vista previa (?demo=1): muestra la interfaz sin conectarse ===== */
+if (new URLSearchParams(location.search).get('demo') === '1') {
+  const pasos = [
+    [300, () => { estado('Conectada', 'on'); Avatar.saluda(); burbuja('¡Hola, Nacho! ¿Cómo vas? ¿Cómo va todo por casa?'); }],
+    [2600, () => { Avatar.piensa(true); estado('Revisando tus movimientos…', 'piensa'); }],
+    [1600, () => { Avatar.piensa(false); estado('Waiki está hablando', 'on'); Avatar.habla(true); volumen = () => 0.12 + Math.abs(Math.sin(Date.now() / 90)) * 0.2;
+      burbuja('Lo que más pesa es tu alquiler. Encontré dos cobros nuevos: Roblox y YouTube Premium, trescientos soles al mes.');
+      Render.consultar_movimientos({ periodo: 'noviembre 2026', total_gastos: 1812, total_ingresos: 2112, por_categoria: [{ categoria: 'vivienda', monto: 520 }, { categoria: 'supermercado', monto: 420 }, { categoria: 'suscripciones', monto: 300 }, { categoria: 'servicios', monto: 190 }, { categoria: 'transporte', monto: 150 }, { categoria: 'otros', monto: 232 }], hallazgos: [{ tipo: 'cargos_que_no_reconoce', detalle: 'Roblox (Google Play) S/ 270 y YouTube Premium S/ 30: suman S/ 300 al mes.' }] }); }],
+    [4200, () => { Avatar.habla(false); volumen = () => 0; estado('Te escucho', 'on'); }],
+    [2200, () => { Avatar.piensa(true); estado('Simulando tu ahorro…', 'piensa'); }],
+    [1500, () => { Avatar.piensa(false); estado('Waiki está hablando', 'on'); Avatar.habla(true); volumen = () => 0.12 + Math.abs(Math.sin(Date.now() / 80)) * 0.22; Avatar.feliz();
+      burbuja('Con los trescientos soles de Roblox y YouTube, llegas al colegio de tu hija antes de abril.');
+      Render.simular_ahorro({ meta: 'Colegio de mi hija', monto_objetivo: 6000, ahorro_actual: 0, sin_plan: { meses: 10, llega: 'a fines de septiembre 2027' }, con_plan: { meses: 5, ahorro_mensual: 1200, llega: 'a fines de abril 2027' } }); }],
+    [4200, () => { Avatar.habla(false); volumen = () => 0; estado('Te escucho', 'on'); }],
+  ];
+  let t = 0; pasos.forEach(([d, f]) => { t += d; setTimeout(f, t); });
+}
+</script>
+</body>
+</html>
