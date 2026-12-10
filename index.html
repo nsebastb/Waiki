@@ -383,16 +383,18 @@ function terminar() {
   Cuy.modo('reposo'); enLlamada(false); btn.disabled = false;
   estado('Toca para conversar'); subtitulo(''); cerrarPanel();
 }
-btn.onclick = () => { if (!conv) iniciar(); };
-$('btn-fin').onclick = async () => { const c = conv; conv = null; if (c) { try { await c.endSession(); } catch (e) {} } terminar(); };
+const DEMO = params.get('demo') === '1';
+let demoTimers = [];
+btn.onclick = () => { if (DEMO) return iniciarDemo(); if (!conv) iniciar(); };
+$('btn-fin').onclick = async () => { demoTimers.forEach(clearTimeout); demoTimers = []; const c = conv; conv = null; if (c) { try { await c.endSession(); } catch (e) {} } terminar(); };
 
-/* ===== Vista previa sin conectarse: ?demo=1 ===== */
-if (params.get('demo') === '1') {
+/* ===== Vista previa sin conectarse: ?demo=1 (arranca solo al tocar "Hablar con Waiki") ===== */
+function iniciarDemo() {
   const habla = (txt, ms) => { hablando = true; Cuy.modo('habla'); if (!micMuted) estado('Waiki está hablando', 'on'); subtitulo(txt); reaccionar(txt);
     const t0 = performance.now(); volumen = () => { const s = (performance.now() - t0) / 1000; return Math.max(0, 0.22 * Math.abs(Math.sin(s * 9)) * (0.6 + 0.4 * Math.sin(s * 2.3)) + (Math.sin(s * 23) > 0.85 ? 0.12 : 0) - (Math.sin(s * 1.7) > 0.93 ? 0.3 : 0)); };
-    setTimeout(() => { hablando = false; volumen = () => 0; Cuy.modo('escucha'); if (!micMuted) estado('Te escucho', 'on'); }, ms); };
+    demoTimers.push(setTimeout(() => { hablando = false; volumen = () => 0; Cuy.modo('escucha'); if (!micMuted) estado('Te escucho', 'on'); }, ms)); };
   const pasos = [
-    [500, () => { enLlamada(true); Cuy.saluda(); habla('¡Hola! Soy Waiki, tu buddy de finanzas. ¿Cómo va todo por casa?', 3800); }],
+    [300, () => { enLlamada(true); Cuy.saluda(); habla('¡Hola! Soy Waiki, tu buddy de finanzas. ¿Cómo va todo por casa?', 3800); }],
     [6200, () => { Cuy.modo('piensa'); estado('Revisando tus movimientos…', 'piensa'); }],
     [1800, () => { habla('Encontré dos cobros nuevos: Roblox y YouTube Premium. Suman trescientos soles al mes.', 4800);
       Render.grafico({ tipo: 'dona', titulo: 'Tus gastos de noviembre', etiquetas: 'Vivienda|Supermercado|Suscripciones|Servicios|Transporte|Otros', valores: '520|420|300|190|150|232', unidad: 'S/', nota: 'Roblox y YouTube Premium suman S/ 300 al mes.' }); }],
@@ -400,7 +402,7 @@ if (params.get('demo') === '1') {
     [1600, () => { habla('¡Buenísimo! Con ese ahorro llegas al colegio de tu hija en cinco meses, no en diez.', 4600);
       Render.grafico({ tipo: 'comparacion', titulo: 'Colegio de tu hija · S/ 6,000', etiquetas: 'Sin plan|Con plan', valores: '10|5', unidad: 'meses' }); }],
   ];
-  let t = 0; pasos.forEach(([d, f]) => { t += d; setTimeout(f, t); });
+  let t = 0; pasos.forEach(([d, f]) => { t += d; demoTimers.push(setTimeout(f, t)); });
 }
 </script>
 </body>
