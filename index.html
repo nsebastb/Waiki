@@ -546,7 +546,7 @@ function saludar(){
   saludoT.forEach(clearTimeout); saludoT=[];
   const sal=[...document.querySelectorAll('.sal')];
   const poner=n=>{sal.forEach((e,i)=>e.classList.toggle('on',i+1===n)); cuy.classList.toggle('saludando',n>0);};
-  ojosFelices(1300);
+  if(!cuy.classList.contains('preocupada')) ojosFelices(1300);
   SECUENCIA_SALUDO.forEach((n,i)=>saludoT.push(setTimeout(()=>poner(n),i*MS_CUADRO)));
   saludoT.push(setTimeout(()=>poner(0),SECUENCIA_SALUDO.length*MS_CUADRO));
 }
@@ -554,10 +554,12 @@ window.waikiSaludo=saludar;
 /* ---- Cara de preocupación empática: cejas arriba y párpados caídos unos segundos; la boca sigue hablando ---- */
 function preocupada(ms=2800){cuy.classList.remove('contenta');cuy.classList.add('preocupada');clearTimeout(preocupada._t);preocupada._t=setTimeout(()=>cuy.classList.remove('preocupada'),ms);}
 function reaccionar(t){t=(t||'').toLowerCase();
-  if(/^(¡\s*)?(hola|buen[oa]s)|bienvenid|te estaba esperando|un gusto|hasta pronto|hasta luego|nos vemos|chau|adiós|cuídate|que tengas (un )?(buen|lindo)|^(hi|hello|hey)\b|welcome|goodbye|bye|see you|take care|have a (great|nice|good)/.test(t))saludar();
+  // La empatía manda: si Waiki dice algo triste o preocupante, no salta ni sonríe aunque la frase traiga otras palabras
+  const triste=/entiendo|siento|lament|qué pena|pena |triste|lo que te pasó|lo que te ha pasado|duro|difícil|complicad|qué pena|qué difícil|qué complicado|no te preocupes|tranquil|preocup|^(uy|ay)\b|no reconoces|no te alcanza|en rojo|ajustad|i understand|i'm sorry|so sorry|sorry to hear|don't worry|that's (tough|hard)|oh no|worr/.test(t), hola=/^(¡\s*)?(hola|buen[oa]s)|bienvenid|te estaba esperando|un gusto|hasta pronto|hasta luego|nos vemos|chau|adiós|cuídate|que tengas (un )?(buen|lindo)|^(hi|hello|hey)\b|welcome|goodbye|bye|see you|take care|have a (great|nice|good)/.test(t);
+  if(triste){ preocupada(Math.max(2800,t.length*65)); if(hola) saludar(); return; }
+  if(hola) saludar();
   else if(/genial|excelente|buenísimo|buenazo|bravo|increíble|felicit|lo lograste|lo logramos|lo lograron|qué bien|muy bien|bien hecho|súper|llegas antes|celebr|¡bien!|great job|awesome|excellent|amazing|congrat|well done|you did it|fantastic|wonderful|good job/.test(t))saltar();
-  else if(/listo|perfecto|ya quedó|all set|perfect|done!/.test(t))gesto('feliz',950);
-  else if(/entiendo|te entiendo|lo siento|lamento|qué pena|qué difícil|qué complicado|no te preocupes|tranquil|preocup|^(uy|ay)\b|no reconoces|no te alcanza|en rojo|ajustad|i understand|i'm sorry|so sorry|sorry to hear|don't worry|that's (tough|hard)|oh no|worr/.test(t))preocupada();}
+  else if(/listo|perfecto|ya quedó|all set|perfect|done!/.test(t))gesto('feliz',950);}
 
 /* ---- Herramientas del agente: "Revisando…" mientras consulta, y el gráfico en pantalla ---- */
 const HERRAMIENTAS=new Set(['consultar_cliente','consultar_movimientos','consultar_proyeccion','simular_ahorro','simular_credito','crear_meta_ahorro','ajustar_meta','cancelar_cargo_recurrente','transferir_asesor']);
