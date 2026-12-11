@@ -562,11 +562,15 @@ function saludar(){
 }
 window.waikiSaludo=saludar;
 /* ---- Cara de preocupación empática: cejas arriba y párpados caídos unos segundos; la boca sigue hablando ---- */
+function quitarPreocupada(){clearTimeout(preocupada._t);cuy.classList.remove('preocupada');}
 function preocupada(ms=2800){cuy.classList.remove('contenta');cuy.classList.add('preocupada');clearTimeout(preocupada._t);preocupada._t=setTimeout(()=>cuy.classList.remove('preocupada'),ms);}
 function reaccionar(t){t=(t||'').toLowerCase();
-  // La empatía manda: si Waiki dice algo triste o preocupante, no salta ni sonríe aunque la frase traiga otras palabras
-  const triste=/entiendo|siento|lament|qué pena|pena |triste|lo que te pasó|lo que te ha pasado|duro|difícil|complicad|qué pena|qué difícil|qué complicado|no te preocupes|tranquil|preocup|^(uy|ay)\b|no reconoces|no te alcanza|en rojo|ajustad|i understand|i'm sorry|so sorry|sorry to hear|don't worry|that's (tough|hard)|oh no|worr/.test(t), hola=/^(¡\s*)?(hola|buen[oa]s)|bienvenid|te estaba esperando|un gusto|hasta pronto|hasta luego|nos vemos|chau|adiós|cuídate|que tengas (un )?(buen|lindo)|^(hi|hello|hey)\b|welcome|goodbye|bye|see you|take care|have a (great|nice|good)/.test(t);
-  if(triste){ preocupada(Math.max(2800,t.length*65)); if(hola) saludar(); return; }
+  // Cada mensaje nuevo decide la cara desde cero: si no es triste, se quita la preocupación
+  const triste=/siento mucho|lo siento|lo sentimos|lamento|lamentablemente|qué pena|me da pena|triste|lo que te pasó|lo que te ha pasado|qué difícil|qué duro|qué complicado|preocupante|me preocupa|no reconoces|no te alcanza|en rojo|te robaron|fraude|i'm sorry|so sorry|sorry to hear|oh no|that's (tough|hard)|unfortunately|worrying/.test(t);
+  const alegre=/alegr|feliz|me encanta|encantad|genial|qué bueno|excelente|un gusto|con gusto|glad|happy|great|love to/.test(t);
+  const hola=/^(¡\s*)?(hola|buen[oa]s)|bienvenid|te estaba esperando|un gusto|hasta pronto|hasta luego|nos vemos|chau|adiós|cuídate|que tengas (un )?(buen|lindo)|^(hi|hello|hey)\b|welcome|goodbye|bye|see you|take care|have a (great|nice|good)/.test(t);
+  if(triste && !alegre){ preocupada(Math.min(7000,Math.max(2500,t.length*55))); if(hola) saludar(); return; }
+  quitarPreocupada();
   if(hola) saludar();
   else if(/genial|excelente|buenísimo|buenazo|bravo|increíble|felicit|lo lograste|lo logramos|lo lograron|qué bien|muy bien|bien hecho|súper|llegas antes|celebr|¡bien!|great job|awesome|excellent|amazing|congrat|well done|you did it|fantastic|wonderful|good job/.test(t))saltar();
   else if(/listo|perfecto|ya quedó|all set|perfect|done!/.test(t))gesto('feliz',950);}
