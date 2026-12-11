@@ -409,7 +409,10 @@ const FONDOS={
 function ajustarAlza(){
   const vw=innerWidth, vh=innerHeight, f=FONDOS[document.body.classList.contains('ancho')?'c':'v'];
   const d=dockEl.getBoundingClientRect(), tope=document.querySelector('.topbar').getBoundingClientRect().bottom;
-  const pies=d.top + 2;   // pies casi sobre el panel: menos piso y más pared arriba
+  // El panel cambia de alto al empezar o terminar la llamada; se usa su alto máximo para que la escena no salte
+  if(vw!==ajustarAlza._w||vh!==ajustarAlza._h){ajustarAlza._w=vw;ajustarAlza._h=vh;ajustarAlza._dh=0;}
+  ajustarAlza._dh=Math.max(ajustarAlza._dh||0,d.height);
+  const pies=d.bottom-ajustarAlza._dh + 2;   // pies casi sobre el panel
   // zoom: que entren enteros los adornos de los costados y los de arriba
   const media=Math.max(f.px-f.izq, f.der-f.px);
   let z=Math.min((vw/2-6)/media, (pies-tope-10)/(f.py-f.arriba));
