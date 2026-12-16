@@ -1030,7 +1030,8 @@ function topicsOf(s, d){ const out=new Map(); const pendAcc={};
       lbls.forEach(l => { const lb = limpio(l); if (lb && !tp.nodes.some(x=>x.l===lb)) tp.nodes.push({l:lb, ch}); }); }); });
   return [...out.values()].map(tp => { tp.score = Math.min(tp.n,3) + (tp.neg?2:0) + (pend[tp.hub]?3:0);
     tp.lvl = tp.score>=4 ? 'alta' : tp.score>=2 ? 'media' : 'baja'; return tp; }); }
-function gridTopics(tps, mode){ const F=T('f'); const list = mode==='urgente' ? [...tps].sort((a,b)=>b.score-a.score||a.order-b.order) : [...tps].sort((a,b)=>a.order-b.order);
+function gridTopics(tps, mode){ const F=T('f'); const base = mode.startsWith('hub:') ? tps.filter(t=>'hub:'+t.hub===mode) : tps;
+  const list = mode==='urgente' ? [...base].sort((a,b)=>b.score-a.score||a.order-b.order) : [...base].sort((a,b)=>a.order-b.order);
   return list.length ? list.map(tp=>`<div class="topic" data-hub="${tp.hub}"><div class="th"><b>${esc(T('hub')[tp.hub]||tp.hub)}</b><span class="pri ${tp.lvl}">${esc(F.pri[tp.lvl])}</span></div><div class="th" style="margin-top:4px"><em>${esc(F.temasN(tp.n))}</em></div><div class="tn">${tp.nodes.slice(0,5).map(nd=>`<span class="tag" style="color:${CH[nd.ch].c};border-color:${CH[nd.ch].c}55">${esc(nd.l)}</span>`).join('')}</div></div>`).join('') : `<div class="empty">${esc(F.noTopics)}</div>`; }
 function openTopic(tp){ closeTopic(); const F=T('f'), stage=document.getElementById('stage');
   const bg=document.createElement('div'); bg.className='tpop-bg'; bg.onclick=closeTopic;
@@ -1101,7 +1102,8 @@ async function openFicha(key){ key = key || view.akey || view.key; const s = S.g
   const whys = pts.map((p,i)=> showWhy[i] ? `<div class="why${p.mdv?' mdv':''}" style="left:${XS[i]}%"><b>${p.mdv?'★ ':''}${esc(p.e)}</b><span>${esc(p.mdv && p.causa ? p.causa : (p.why||'—'))}</span><small>${esc(CH[p.ch].n)} · ${esc(fdate(p.t))}</small></div>` : '').join('');
   const effTxt = {low:X.effLow, mid:X.effMid, high:X.effHigh}[ef.nivel];
   const tps = topicsOf(s, d);
-  const topBox = `<div class="box topics"><div class="k">${esc(F.temas)} <em>${esc(F.temasSub)}</em><select class="tsort" aria-label="${esc(F.sortUrg)}"><option value="urgente" ${TOP_SORT==='urgente'?'selected':''}>${esc(F.sortUrg)}</option><option value="orden" ${TOP_SORT==='orden'?'selected':''}>${esc(F.sortOrd)}</option></select></div><div class="tgrid">${gridTopics(tps, TOP_SORT)}</div></div>`;
+  if (TOP_SORT.startsWith('hub:') && !tps.some(t=>'hub:'+t.hub===TOP_SORT)) TOP_SORT='urgente';
+  const topBox = `<div class="box topics"><div class="k">${esc(F.temas)} <em>${esc(F.temasSub)}</em><select class="tsort" aria-label="${esc(F.temas)}"><option value="urgente" ${TOP_SORT==='urgente'?'selected':''}>${esc(F.sortUrg)}</option><option value="orden" ${TOP_SORT==='orden'?'selected':''}>${esc(F.sortOrd)}</option>${tps.map(tp=>`<option value="hub:${tp.hub}" ${TOP_SORT==='hub:'+tp.hub?'selected':''}>${esc(T('hub')[tp.hub]||tp.hub)}</option>`).join('')}</select></div><div class="tgrid">${gridTopics(tps, TOP_SORT)}</div></div>`;
   const pase = (d.pases||[])[0], W = T('w');
   if (!pase && s.espera && d.encontrado === undefined) {}
   const esperaInfo = s.espera ? {motivo: s.espera.motivo || (pase && pase.motivo) || '', t: s.espera.t} : (pase ? {motivo: pase.motivo || '', t: Date.parse(pase.fecha) || Date.now()} : null);
