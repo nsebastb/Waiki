@@ -1169,8 +1169,8 @@ async function openFicha(key){ key = key || view.akey || view.key; const s = S.g
      <div><b>S/ ${Math.round(imp).toLocaleString('en-US')}</b><small>${esc(F.freed)}</small></div>
      <div><b class="${ef.repitio?'warn':'good'}">${ef.repitio}</b><small>${esc(X.repeat)}${ef.repitio?'':' · '+esc(X.repeatSub)}</small></div></div></div>
   ${r2}
-  ${topBox}
   <div class="box jr"><div class="k">${esc(F.jr)} <em>${esc(X.last30(convs, pts.length))}</em><em class="leg">★ ${esc(X.mdv)} · ${esc(X.hover)}</em></div>${pts.length?`<div class="jwrap">${jsvg}<div class="jtip"></div></div><div class="whys">${whys}</div>`:`<div class="empty">${esc(F.noEmo)}</div>`}</div>
+  ${topBox}
   <div class="r3"><div class="box"><div class="k">${esc(F.sought)}</div><ul>${sought||`<li class="empty">—</li>`}</ul>${metas?`<div class="k" style="margin-top:16px">${esc(F.goals)}</div><ul>${metas}</ul>`:''}</div>
    <div class="box"><div class="k">${esc(X.outcome)}</div><ul>${outc}</ul><div class="k" style="margin-top:16px">${esc(F.steps)}</div><ul>${pasos||`<li class="empty">${esc(F.noSteps)}</li>`}</ul></div>
    <div class="box"><div class="k">${esc(F.prods)}</div><div style="display:flex;flex-direction:column;gap:10px">${prods||`<div class="empty">${esc(F.noProds)}</div>`}</div></div></div>`;
