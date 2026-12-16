@@ -178,30 +178,36 @@ body.uni #bFicha,body.uni #emoBox,body.uni #memory,body.uni .memT{display:none}
 #ficha .prod p{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.35}
 #ficha .meta{margin-top:4px} #ficha .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden} #ficha .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:9px}
 #ficha .empty{font-size:14.5px;color:var(--faint)}
-#ficha .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-#ficha .topic{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-#ficha .topic .th{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-#ficha .topic .th b{font-size:15px;font-weight:600}
-#ficha .topic .th em{font-style:normal;font-size:12px;color:var(--faint);white-space:nowrap}
-#ficha .topic .tn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#ficha .tsort{margin-left:auto;font:inherit;font-size:13px;font-weight:600;color:var(--white);background:rgba(255,255,255,.08);border:1px solid var(--stroke);border-radius:999px;padding:7px 12px;outline:none;cursor:pointer}
+#ficha .thead{display:flex;align-items:flex-start;gap:12px}
+#ficha .thead b{display:block;font-size:22px;font-weight:600;letter-spacing:-.3px}
+#ficha .thead small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+#ficha .pbadge{margin-left:auto;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,122,0,.16);color:#FFB27A;white-space:nowrap}
+#ficha .ttool{display:flex;gap:10px;align-items:center}
+#ficha .tsearch{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--white);background:rgba(255,255,255,.06);border:1px solid var(--stroke);border-radius:14px;padding:10px 14px;outline:none}
+#ficha .tsort{font:inherit;font-size:13.5px;font-weight:600;color:var(--white);background:rgba(255,255,255,.08);border:1px solid var(--stroke);border-radius:14px;padding:10px 12px;outline:none;cursor:pointer}
 #ficha .tsort option{background:#0B1838;color:#F4F8FF}
-#ficha .topic{cursor:pointer} #ficha .topic:hover{background:rgba(255,255,255,.07)}
-.tpop-bg{position:fixed;inset:0;background:rgba(2,5,15,.55);z-index:60}
-.tpop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:560px;max-width:90%;z-index:61;padding:24px 26px;border-radius:24px;background:rgba(9,20,48,.97);border:1px solid var(--stroke);box-shadow:0 30px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:12px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;color:var(--white)}
-.tpop h3{font-size:24px;font-weight:600;letter-spacing:-.3px}
-.tpop .tp-sub{font-size:13px;color:var(--faint)}
-.tpop .k{font-size:12.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#9FE9F5;display:flex;align-items:center;gap:10px;margin-top:6px}
-.tpop ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.tpop li{display:flex;gap:10px;font-size:16px;line-height:1.4;color:#E6F1FF}
-.tpop li i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px}
-.tpop li small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
-.tpop .empty{font-size:14.5px;color:var(--faint)}
-.tpop .pri{flex:none;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:999px}
-.tpop .pri.alta{background:rgba(255,122,0,.18);color:#FFB27A}
-.tpop .pri.media{background:rgba(25,163,252,.18);color:#9FD6FF}
-.tpop .pri.baja{background:rgba(255,255,255,.08);color:var(--muted)}
-.tpop .x{align-self:flex-end;font:inherit;font-size:14px;font-weight:600;color:var(--white);background:rgba(255,255,255,.08);border:1px solid var(--stroke);border-radius:999px;padding:9px 16px;cursor:pointer}
+#ficha .tchips{display:flex;gap:8px;flex-wrap:wrap}
+#ficha .tchip{font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--stroke);border-radius:999px;padding:7px 14px;cursor:pointer}
+#ficha .tchip.on{background:#F4F8FF;color:#02101F;border-color:#F4F8FF}
+#ficha .tlay{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#ficha .tlist{display:flex;flex-direction:column;gap:10px;max-height:330px;overflow:auto;padding-right:4px}
+#ficha .tcard{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);cursor:pointer}
+#ficha .tcard:hover{background:rgba(255,255,255,.07)}
+#ficha .tcard.on{border-color:rgba(56,249,144,.55);background:linear-gradient(135deg,rgba(56,249,144,.10),rgba(0,223,237,.03))}
+#ficha .tcard b{font-size:15.5px;font-weight:600}
+#ficha .tcard .rw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+#ficha .tcard .rw em{font-style:normal;font-size:12.5px;color:var(--faint);margin-left:auto}
+#ficha .st{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+#ficha .st.pend{background:rgba(255,122,0,.16);color:#FFB27A}
+#ficha .st.res{background:rgba(56,249,144,.14);color:#BFFFD9}
+#ficha .tdetail{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:14px;min-height:260px}
+#ficha .tdetail .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ficha .tdetail h3{font-size:21px;font-weight:600;letter-spacing:-.3px}
+#ficha .tdetail .lab{font-size:12.5px;color:var(--faint);margin-bottom:4px}
+#ficha .tdetail .val{font-size:15px;color:#E6F1FF;line-height:1.4;display:flex;flex-direction:column;gap:6px}
+#ficha .tdetail .tul{list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+#ficha .tdetail .tul small{color:var(--muted);font-size:12.5px}
+#ficha .tbtn{align-self:flex-start;font:inherit;font-size:14px;font-weight:600;color:#02101F;background:linear-gradient(135deg,var(--cyan),var(--ntt));border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(56,249,144,.6)}100%{box-shadow:0 0 0 14px rgba(56,249,144,0)}}
 
 #rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
@@ -415,7 +421,7 @@ const I18X = {
  es:{all:'Todos', visitor:'Visitante web', back:'Ver a todos', ficha:'Ficha ejecutiva', people:'personas activas', search:'Buscar persona',
   uniTitle:(n)=> n ? n+(n===1?' conversación activa':' conversaciones activas') : 'Universo de conversaciones', uniSub:'Toca una persona para ver su mente', uniHint:'Toca una bolita para entrar a su mente · toca afuera para volver', idleUni:'Waiki espera la próxima conversación',
   ago:(m)=> m<1?'ahora':'hace '+m+' min', more:(n)=>'+'+n,
-  f:{sumNone:(n,o)=> n+' no ha conversado con Waiki en esta sesión.'+(o?' Lo que más le importa: '+o+'.':''), close:'Cerrar', quick:'En 20 segundos', askT:'Qué pidió el cliente', askNone:'No hay una frase del cliente registrada para este tema.', sortUrg:'Más urgente primero', sortOrd:'Orden de conversación', temas:'Temas abordados', temasSub:'lo conversado por tema, en todos los canales', noTopics:'Todavía no se abordó ningún tema en esta conversación.', temasN:(n)=>n+(n===1?' vez':' veces'), jr:'Journey emocional', jrSub:'cómo se sintió en toda la conversación, sin importar el canal', sought:'Lo que buscó', today:'Lo que se resolvió', steps:'Siguientes pasos sugeridos', prods:'Productos que le suman', goals:'Metas',
+  f:{sumNone:(n,o)=> n+' no ha conversado con Waiki en esta sesión.'+(o?' Lo que más le importa: '+o+'.':''), close:'Cerrar', quick:'En 20 segundos', askT:'Qué pidió el cliente', askNone:'No hay una frase del cliente registrada para este tema.', sortUrg:'Más urgente primero', sortOrd:'Orden de conversación', tAll:'Todos', tPendF:'Pendientes', tResF:'Resueltos', tAlta:'Prioridad alta', tPend:'Pendiente', tRes:'Resuelto', tPriL:'Prioridad', tSearch:'Buscar tema...', tSortRec:'Más reciente', tSub:(n)=>n+' temas identificados en todos los canales', tPendsN:(n)=>n+' pendientes', tDet:'Detalle del tema', tWant:'Lo que buscó', tResult:'Resultado de la atención', tNext:'Siguiente paso', tFlow:'Explorar flujo', tInter:(n)=>n+(n===1?' interacción':' interacciones'), tHand:'Se registró una solicitud de acompañamiento humano.', tNextHand:'Coordinar el contacto del asesor.', tNoNext:'Sin pasos pendientes.', tNoRes:'Todavía no hay acciones resueltas en este tema.', tNone:'Ningún tema coincide con el filtro.', tWaitAct:(l)=>'Esperando su confirmación: '+l, temas:'Temas abordados', temasSub:'lo conversado por tema, en todos los canales', noTopics:'Todavía no se abordó ningún tema en esta conversación.', temasN:(n)=>n+(n===1?' vez':' veces'), jr:'Journey emocional', jrSub:'cómo se sintió en toda la conversación, sin importar el canal', sought:'Lo que buscó', today:'Lo que se resolvió', steps:'Siguientes pasos sugeridos', prods:'Productos que le suman', goals:'Metas',
    start:'empezó', end:'terminó', acts:'acciones resueltas', freed:'liberados al mes', moments:'momentos', since:'Cliente desde', unknown:'Aún no se identifica como cliente: la ficha se arma con lo conversado.',
    noEmo:'Todavía no hay emociones registradas en esta conversación.', noSteps:'Sin pasos pendientes por ahora.', noProds:'Nada que sugerir con los datos actuales.', loading:'Armando la ficha…',
    better:'Mejoró a lo largo de la conversación', worse:'Terminó peor de lo que empezó', same:'Se mantuvo estable', pri:{alta:'Alta', media:'Media', baja:'Baja'},
@@ -427,7 +433,7 @@ const I18X = {
  en:{all:'Everyone', visitor:'Web visitor', back:'See everyone', ficha:'Executive brief', people:'active people', search:'Search a person',
   uniTitle:(n)=> n ? n+(n===1?' active conversation':' active conversations') : 'Conversation universe', uniSub:'Tap a person to see their mind', uniHint:'Tap an orb to enter their mind · tap outside to go back', idleUni:'Waiki is waiting for the next conversation',
   ago:(m)=> m<1?'now':m+' min ago', more:(n)=>'+'+n,
-  f:{sumNone:(n,o)=> n+' has not talked to Waiki in this session.'+(o?' What matters most to them: '+o+'.':''), close:'Close', quick:'In 20 seconds', askT:'What the customer asked', askNone:'No customer phrase recorded for this topic.', sortUrg:'Most urgent first', sortOrd:'Conversation order', temas:'Topics covered', temasSub:'what was talked about, by topic, across all channels', noTopics:'No topic has been covered in this conversation yet.', temasN:(n)=>n+(n===1?' time':' times'), jr:'Emotional journey', jrSub:'how they felt across the whole conversation, whatever the channel', sought:'What they looked for', today:'What got solved', steps:'Suggested next steps', prods:'Products that add value', goals:'Goals',
+  f:{sumNone:(n,o)=> n+' has not talked to Waiki in this session.'+(o?' What matters most to them: '+o+'.':''), close:'Close', quick:'In 20 seconds', askT:'What the customer asked', askNone:'No customer phrase recorded for this topic.', sortUrg:'Most urgent first', sortOrd:'Conversation order', tAll:'All', tPendF:'Pending', tResF:'Resolved', tAlta:'High priority', tPend:'Pending', tRes:'Resolved', tPriL:'Priority', tSearch:'Search topic...', tSortRec:'Most recent', tSub:(n)=>n+' topics identified across all channels', tPendsN:(n)=>n+' pending', tDet:'Topic detail', tWant:'What they looked for', tResult:'Service outcome', tNext:'Next step', tFlow:'Explore flow', tInter:(n)=>n+(n===1?' interaction':' interactions'), tHand:'A request for human support was recorded.', tNextHand:'Arrange the advisor contact.', tNoNext:'No pending steps.', tNoRes:'No actions resolved in this topic yet.', tNone:'No topic matches this filter.', tWaitAct:(l)=>'Waiting for their confirmation: '+l, temas:'Topics covered', temasSub:'what was talked about, by topic, across all channels', noTopics:'No topic has been covered in this conversation yet.', temasN:(n)=>n+(n===1?' time':' times'), jr:'Emotional journey', jrSub:'how they felt across the whole conversation, whatever the channel', sought:'What they looked for', today:'What got solved', steps:'Suggested next steps', prods:'Products that add value', goals:'Goals',
    start:'started', end:'ended', acts:'actions completed', freed:'freed up per month', moments:'moments', since:'Customer since', unknown:'Not identified as a customer yet: the brief is built from the conversation.',
    noEmo:'No emotions recorded in this conversation yet.', noSteps:'No pending steps for now.', noProds:'Nothing to suggest with the current data.', loading:'Building the brief…',
    better:'Improved over the conversation', worse:'Ended worse than it started', same:'Stayed steady', pri:{alta:'High', media:'Medium', baja:'Low'},
@@ -439,7 +445,7 @@ const I18X = {
  pt:{all:'Todos', visitor:'Visitante web', back:'Ver todos', ficha:'Ficha executiva', people:'pessoas ativas', search:'Buscar pessoa',
   uniTitle:(n)=> n ? n+(n===1?' conversa ativa':' conversas ativas') : 'Universo de conversas', uniSub:'Toque numa pessoa para ver a mente dela', uniHint:'Toque numa bolinha para entrar na mente · toque fora para voltar', idleUni:'A Waiki aguarda a próxima conversa',
   ago:(m)=> m<1?'agora':'há '+m+' min', more:(n)=>'+'+n,
-  f:{sumNone:(n,o)=> n+' ainda não conversou com a Waiki nesta sessão.'+(o?' O que mais importa: '+o+'.':''), close:'Fechar', quick:'Em 20 segundos', askT:'O que o cliente pediu', askNone:'Não há frase do cliente registrada para este tema.', sortUrg:'Mais urgente primeiro', sortOrd:'Ordem da conversa', temas:'Temas abordados', temasSub:'o conversado por tema, em todos os canais', noTopics:'Ainda não se abordou nenhum tema nesta conversa.', temasN:(n)=>n+(n===1?' vez':' vezes'), jr:'Jornada emocional', jrSub:'como se sentiu em toda a conversa, independentemente do canal', sought:'O que buscou', today:'O que foi resolvido', steps:'Próximos passos sugeridos', prods:'Produtos que agregam valor', goals:'Metas',
+  f:{sumNone:(n,o)=> n+' ainda não conversou com a Waiki nesta sessão.'+(o?' O que mais importa: '+o+'.':''), close:'Fechar', quick:'Em 20 segundos', askT:'O que o cliente pediu', askNone:'Não há frase do cliente registrada para este tema.', sortUrg:'Mais urgente primeiro', sortOrd:'Ordem da conversa', tAll:'Todos', tPendF:'Pendentes', tResF:'Resolvidos', tAlta:'Prioridade alta', tPend:'Pendente', tRes:'Resolvido', tPriL:'Prioridade', tSearch:'Buscar tema...', tSortRec:'Mais recente', tSub:(n)=>n+' temas identificados em todos os canais', tPendsN:(n)=>n+' pendentes', tDet:'Detalhe do tema', tWant:'O que buscou', tResult:'Resultado do atendimento', tNext:'Próximo passo', tFlow:'Explorar fluxo', tInter:(n)=>n+(n===1?' interação':' interações'), tHand:'Foi registrado um pedido de acompanhamento humano.', tNextHand:'Combinar o contato com o assessor.', tNoNext:'Sem passos pendentes.', tNoRes:'Ainda não há ações resolvidas neste tema.', tNone:'Nenhum tema corresponde ao filtro.', tWaitAct:(l)=>'Aguardando a confirmação: '+l, temas:'Temas abordados', temasSub:'o conversado por tema, em todos os canais', noTopics:'Ainda não se abordou nenhum tema nesta conversa.', temasN:(n)=>n+(n===1?' vez':' vezes'), jr:'Jornada emocional', jrSub:'como se sentiu em toda a conversa, independentemente do canal', sought:'O que buscou', today:'O que foi resolvido', steps:'Próximos passos sugeridos', prods:'Produtos que agregam valor', goals:'Metas',
    start:'começou', end:'terminou', acts:'ações concluídas', freed:'liberados por mês', moments:'momentos', since:'Cliente desde', unknown:'Ainda não identificado como cliente: a ficha é montada com a conversa.',
    noEmo:'Ainda não há emoções registradas nesta conversa.', noSteps:'Sem passos pendentes por enquanto.', noProds:'Nada a sugerir com os dados atuais.', loading:'Montando a ficha…',
    better:'Melhorou ao longo da conversa', worse:'Terminou pior do que começou', same:'Manteve-se estável', pri:{alta:'Alta', media:'Média', baja:'Baixa'},
@@ -1011,38 +1017,81 @@ function esfuerzo(s, pts){ const seq = pts.length ? pts.map(p=>p.ch) : s.evs.fil
   const repitio = segs.slice(1).filter(g => g.evs.some(e => e.tipo==='accion' && e.accion==='consultar_cliente' && e.perfil && e.perfil.nuevo)).length;
   const nivel = (cambios<=2 && rep===0) ? 'low' : (cambios<=4 && rep<=1) ? 'mid' : 'high';
   return {cambios, rep, repitio, nivel, canales: new Set(seq.concat(s.evs.filter(e=>e.tipo!=='resumen').map(e=>canal(e.canal)))).size}; }
-/* temas abordados: los mismos temas y nodos que el grafo de la mente, con su urgencia */
-let TOP_SORT='urgente';
-function topicsOf(s, d){ const out=new Map(); const pendAcc={};
+/* temas abordados: se construyen desde los eventos de la sesion (tema y accion) */
+let TOP_SORT='reciente', TOP_F='todos', TOP_Q='', TOP_SEL=null, TOP_FLOW=false;
+function topicsOf(s, d){ const out=new Map(); const pendAcc={}, pendLbl={};
   s.evs.forEach(e => { if (e.tipo!=='accion' || !ACC[e.accion]) return;
-    if (e.pendiente) pendAcc[e.accion]=true; else if (e.ok!==false) pendAcc[e.accion]=false; });
-  const pend={}; Object.keys(pendAcc).forEach(a => { if (pendAcc[a]) pend[ACC[a][0]]=true; });
-  if (d && (d.pases||[]).length) pend.credito=true;
+    if (e.pendiente){ pendAcc[e.accion]=true; pendLbl[e.accion]=e.etiqueta || T('acc')[e.accion] || ACC[e.accion][1]; }
+    else if (e.ok!==false) pendAcc[e.accion]=false; });
+  const pend={}, wait={};
+  Object.keys(pendAcc).forEach(a => { if (pendAcc[a]){ pend[ACC[a][0]]=true; wait[ACC[a][0]]=pendLbl[a]; } });
+  const hand = !!(d && (d.pases||[]).length); if (hand) pend.credito=true;
   let lastCli=null;
-  s.evs.forEach(e => { if (e.tipo==='mensaje' && e.de==='cliente') lastCli=e; if (e.tipo!=='tema') return; const ch=canal(e.canal);
-    const neg = !!e.emocion && valencia(e.emocion) < 0;
-    const ts=[].concat(e.temas||[]).join(',').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
-    ts.forEach(t => { const hub=hubDe(t); if (!hub || hub==='emocion') return;
-      const tp = out.get(hub) || {hub, n:0, neg:false, nodes:[], asks:[], order:out.size}; out.set(hub, tp); tp.n++; if (neg) tp.neg=true;
-      const q = limpio(e.frase) || (lastCli ? limpio(lastCli.texto) : '');
-      if (q && !tp.asks.some(a=>a.q===q)) tp.asks.push({q, ch, int: e.intencion ? cap(e.intencion) : ''});
-      const lbls = e.nodos && e.nodos.length ? e.nodos : [e.intencion ? cap(e.intencion) : t];
-      lbls.forEach(l => { const lb = limpio(l); if (lb && !tp.nodes.some(x=>x.l===lb)) tp.nodes.push({l:lb, ch}); }); }); });
-  return [...out.values()].map(tp => { tp.score = Math.min(tp.n,3) + (tp.neg?2:0) + (pend[tp.hub]?3:0);
+  const get = (hub) => { let tp=out.get(hub); if (!tp){ tp={hub, n:0, neg:false, nodes:[], asks:[], ints:[], done:[], flow:[], order:out.size, last:0}; out.set(hub,tp); } return tp; };
+  s.evs.forEach(e => {
+    if (e.tipo==='mensaje' && e.de==='cliente') lastCli=e;
+    const t0 = e._t || 0;
+    if (e.tipo==='tema'){ const ch=canal(e.canal); const neg=!!e.emocion && valencia(e.emocion) < 0;
+      const ts=[].concat(e.temas||[]).join(',').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+      ts.forEach(t => { const hub=hubDe(t); if (!hub || hub==='emocion') return; const tp=get(hub);
+        tp.n++; if (neg) tp.neg=true; tp.last=Math.max(tp.last,t0);
+        const lbls = e.nodos && e.nodos.length ? e.nodos : [e.intencion ? cap(e.intencion) : t];
+        lbls.forEach(l => { const lb=limpio(l); if (lb && !tp.nodes.some(x=>x.l===lb)) tp.nodes.push({l:lb, ch}); });
+        const q = limpio(e.frase) || (lastCli ? limpio(lastCli.texto) : '');
+        if (q && !tp.asks.some(a=>a.q===q)) tp.asks.push({q, ch});
+        if (e.intencion){ const it=cap(e.intencion); if (!tp.ints.includes(it)) tp.ints.push(it); }
+        tp.flow.push({t:t0, ch, txt: q || (e.intencion ? cap(e.intencion) : t)}); });
+    } else if (e.tipo==='accion' && ACC[e.accion] && e.ok!==false){
+      const tp=get(ACC[e.accion][0]); const ch=canal(e.canal); tp.last=Math.max(tp.last,t0);
+      const lb = e.etiqueta || T('acc')[e.accion] || ACC[e.accion][1];
+      tp.flow.push({t:t0, ch, txt:lb});
+      if (ACC[e.accion][2] && !e.pendiente && !tp.done.includes(lb)) tp.done.push(lb);
+    }
+  });
+  return [...out.values()].map(tp => { tp.pend=!!pend[tp.hub]; tp.hand=hand && tp.hub==='credito'; tp.waitLbl=wait[tp.hub]||'';
+    tp.inter=tp.flow.length; tp.flow.sort((a,b)=>a.t-b.t);
+    tp.score = Math.min(tp.n,3) + (tp.neg?2:0) + (tp.pend?3:0);
     tp.lvl = tp.score>=4 ? 'alta' : tp.score>=2 ? 'media' : 'baja'; return tp; }); }
-function gridTopics(tps, mode){ const F=T('f'); const base = mode.startsWith('hub:') ? tps.filter(t=>'hub:'+t.hub===mode) : tps;
-  const list = mode==='urgente' ? [...base].sort((a,b)=>b.score-a.score||a.order-b.order) : [...base].sort((a,b)=>a.order-b.order);
-  return list.length ? list.map(tp=>`<div class="topic" data-hub="${tp.hub}"><div class="th"><b>${esc(T('hub')[tp.hub]||tp.hub)}</b><span class="pri ${tp.lvl}">${esc(F.pri[tp.lvl])}</span></div><div class="th" style="margin-top:4px"><em>${esc(F.temasN(tp.n))}</em></div><div class="tn">${tp.nodes.slice(0,5).map(nd=>`<span class="tag" style="color:${CH[nd.ch].c};border-color:${CH[nd.ch].c}55">${esc(nd.l)}</span>`).join('')}</div></div>`).join('') : `<div class="empty">${esc(F.noTopics)}</div>`; }
-function openTopic(tp){ closeTopic(); const F=T('f'), stage=document.getElementById('stage');
-  const bg=document.createElement('div'); bg.className='tpop-bg'; bg.onclick=closeTopic;
-  const p=document.createElement('div'); p.className='tpop'; p.id='tpop';
-  p.innerHTML = `<div class="k">${esc(F.temas)} <span class="pri ${tp.lvl}">${esc(F.pri[tp.lvl])}</span></div><h3>${esc(T('hub')[tp.hub]||tp.hub)}</h3><div class="tp-sub">${esc(F.temasN(tp.n))}</div><div class="k">${esc(F.askT)}</div>${tp.asks.length ? `<ul>${tp.asks.map(a=>`<li><i style="background:${CH[a.ch].c}"></i><span>“${esc(a.q)}”<small>${esc(CH[a.ch].n)}${a.int?' · '+esc(a.int):''}</small></span></li>`).join('')}</ul>` : `<div class="empty">${esc(F.askNone)}</div>`}<button class="x">${esc(F.close)}</button>`;
-  p.querySelector('.x').onclick=closeTopic; stage.append(bg,p); }
-function closeTopic(){ document.querySelectorAll('.tpop,.tpop-bg').forEach(n=>n.remove()); }
-addEventListener('keydown', (e) => { if (e.key==='Escape') closeTopic(); });
-function wireTopics(box){ const sel=box.querySelector('.tsort'), grid=box.querySelector('.tgrid'); if(!sel||!grid) return;
-  sel.onchange=()=>{ TOP_SORT=sel.value; grid.innerHTML=gridTopics(box._tps||[], TOP_SORT); };
-  grid.onclick=(ev)=>{ const c=ev.target.closest('.topic'); if(!c) return; const tp=(box._tps||[]).find(x=>x.hub===c.dataset.hub); if(tp) openTopic(tp); }; }
+function topFiltered(tps){ const q=TOP_Q.trim().toLowerCase();
+  let L = tps.filter(tp => TOP_F==='todos' || (TOP_F==='pend' && tp.pend) || (TOP_F==='res' && !tp.pend) || (TOP_F==='alta' && tp.lvl==='alta'))
+    .filter(tp => !q || (T('hub')[tp.hub]||'').toLowerCase().includes(q));
+  if (TOP_SORT==='urgente') L.sort((a,b)=>b.score-a.score || a.order-b.order);
+  else if (TOP_SORT==='orden') L.sort((a,b)=>a.order-b.order);
+  else L.sort((a,b)=>b.last-a.last);
+  return L; }
+function topCard(tp){ const F=T('f');
+  return `<div class="tcard ${TOP_SEL===tp.hub?'on':''}" data-hub="${tp.hub}"><b>${esc(T('hub')[tp.hub]||tp.hub)}</b><div class="rw"><span class="st ${tp.pend?'pend':'res'}">${esc(tp.pend?F.tPend:F.tRes)}</span><span class="pri ${tp.lvl}">${esc(F.tPriL)} ${esc(F.pri[tp.lvl])}</span><em>${esc(F.tInter(tp.inter))}</em></div></div>`; }
+function detailHTML(tp){ const F=T('f'); if (!tp) return `<div class="empty">${esc(F.tNone)}</div>`;
+  const asks = tp.asks.length ? tp.asks.map(a=>`<div>“${esc(a.q)}”</div>`).join('') : esc(tp.ints.length ? tp.ints.join(' · ') : F.askNone);
+  const parts=[]; if (tp.hand) parts.push(`<div>${esc(F.tHand)}</div>`);
+  if (tp.done.length) parts.push(`<ul class="tul">${tp.done.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
+  if (!parts.length) parts.push(`<div>${esc(F.tNoRes)}</div>`);
+  const next = tp.pend ? esc(tp.hand ? F.tNextHand : F.tWaitAct(tp.waitLbl)) : esc(F.tNoNext);
+  const flow = TOP_FLOW ? `<ol class="tul">${tp.flow.map(f=>`<li><small>${esc(CH[f.ch].n)} · ${esc(fdate(f.t,true))}</small> ${esc(f.txt)}</li>`).join('')}</ol>` : '';
+  return `<div class="dh"><h3>${esc(T('hub')[tp.hub]||tp.hub)}</h3><span class="st ${tp.pend?'pend':'res'}">${esc(tp.pend?F.tPend:F.tRes)}</span><span class="pri ${tp.lvl}">${esc(F.tPriL)} ${esc(F.pri[tp.lvl])}</span></div>
+  <div><div class="lab">${esc(F.tWant)}</div><div class="val">${asks}</div></div>
+  <div><div class="lab">${esc(F.tResult)}</div><div class="val">${parts.join('')}</div></div>
+  <div><div class="lab">${esc(F.tNext)}</div><div class="val">${next}</div></div>
+  <button class="tbtn tflowbtn">${esc(F.tFlow)}</button>${flow}`; }
+function topicsBox(tps){ const F=T('f'); const pend=tps.filter(t=>t.pend).length;
+  const chips=[['todos',F.tAll],['pend',F.tPendF],['res',F.tResF],['alta',F.tAlta]].map(([k,l])=>`<button class="tchip ${TOP_F===k?'on':''}" data-f="${k}">${esc(l)}</button>`).join('');
+  const opt=(v,l)=>`<option value="${v}" ${TOP_SORT===v?'selected':''}>${esc(l)}</option>`;
+  return `<div class="box topics"><div class="thead"><div><b>${esc(F.temas)}</b><small>${esc(F.tSub(tps.length))}</small></div><span class="pbadge">${esc(F.tPendsN(pend))}</span></div>
+  <div class="ttool"><input class="tsearch" placeholder="${esc(F.tSearch)}" value="${esc(TOP_Q)}" autocomplete="off"><select class="tsort" aria-label="${esc(F.sortUrg)}">${opt('reciente',F.tSortRec)}${opt('urgente',F.sortUrg)}${opt('orden',F.sortOrd)}</select></div>
+  <div class="tchips">${chips}</div>
+  <div class="tlay"><div class="tlist"></div><div class="tdetail"></div></div></div>`; }
+function paintTopics(box){ const F=T('f'), tps=box._tps||[], L=topFiltered(tps);
+  if (!L.some(t=>t.hub===TOP_SEL)) TOP_SEL = L[0] ? L[0].hub : null;
+  box.querySelector('.tlist').innerHTML = L.length ? L.map(topCard).join('') : `<div class="empty">${esc(F.tNone)}</div>`;
+  box.querySelector('.tdetail').innerHTML = detailHTML(tps.find(t=>t.hub===TOP_SEL)); }
+function wireTopics(box){ const q=box.querySelector('.tsearch'), sel=box.querySelector('.tsort');
+  if (!q || !sel) return;
+  q.oninput=()=>{ TOP_Q=q.value; paintTopics(box); };
+  sel.onchange=()=>{ TOP_SORT=sel.value; paintTopics(box); };
+  box.querySelectorAll('.tchip').forEach(b=>b.onclick=()=>{ TOP_F=b.dataset.f; box.querySelectorAll('.tchip').forEach(x=>x.classList.toggle('on', x===b)); paintTopics(box); });
+  box.querySelector('.tlist').onclick=(e)=>{ const c=e.target.closest('.tcard'); if (!c) return; TOP_SEL=c.dataset.hub; TOP_FLOW=false; paintTopics(box); };
+  box.querySelector('.tdetail').onclick=(e)=>{ if (e.target.closest('.tflowbtn')){ TOP_FLOW=!TOP_FLOW; paintTopics(box); } };
+  paintTopics(box); }
 async function openFicha(key){ key = key || view.akey || view.key; const s = S.get(key); if (!s) return; if (MODE!=='asesor'){ setMode('asesor', key); return; } view.akey = key; renderRoster(); const F=T('f'), G=T('g'), X=T('x'), box=$('ficha');
   if (!box.dataset.k || box.dataset.k!==key) box.innerHTML = `<div class="fh"><div class="av">${esc(nameOf(s).charAt(0).toUpperCase())}</div><div><h2>${esc(nameOf(s))}</h2><p>${esc(F.loading)}</p></div></div>`; box.classList.add('show'); box.dataset.k = key;
   let d = {}; try { const q = new URLSearchParams(); if (s.cid) q.set('cid', s.cid); if (s.tel) q.set('tel', s.tel); if (s.cid || s.tel) d = await (await fetch('ficha?'+q)).json(); } catch(e){}
@@ -1102,8 +1151,7 @@ async function openFicha(key){ key = key || view.akey || view.key; const s = S.g
   const whys = pts.map((p,i)=> showWhy[i] ? `<div class="why${p.mdv?' mdv':''}" style="left:${XS[i]}%"><b>${p.mdv?'★ ':''}${esc(p.e)}</b><span>${esc(p.mdv && p.causa ? p.causa : (p.why||'—'))}</span><small>${esc(CH[p.ch].n)} · ${esc(fdate(p.t))}</small></div>` : '').join('');
   const effTxt = {low:X.effLow, mid:X.effMid, high:X.effHigh}[ef.nivel];
   const tps = topicsOf(s, d);
-  if (TOP_SORT.startsWith('hub:') && !tps.some(t=>'hub:'+t.hub===TOP_SORT)) TOP_SORT='urgente';
-  const topBox = `<div class="box topics"><div class="k">${esc(F.temas)} <em>${esc(F.temasSub)}</em><select class="tsort" aria-label="${esc(F.temas)}"><option value="urgente" ${TOP_SORT==='urgente'?'selected':''}>${esc(F.sortUrg)}</option><option value="orden" ${TOP_SORT==='orden'?'selected':''}>${esc(F.sortOrd)}</option>${tps.map(tp=>`<option value="hub:${tp.hub}" ${TOP_SORT==='hub:'+tp.hub?'selected':''}>${esc(T('hub')[tp.hub]||tp.hub)}</option>`).join('')}</select></div><div class="tgrid">${gridTopics(tps, TOP_SORT)}</div></div>`;
+  const topBox = topicsBox(tps);
   const pase = (d.pases||[])[0], W = T('w');
   if (!pase && s.espera && d.encontrado === undefined) {}
   const esperaInfo = s.espera ? {motivo: s.espera.motivo || (pase && pase.motivo) || '', t: s.espera.t} : (pase ? {motivo: pase.motivo || '', t: Date.parse(pase.fecha) || Date.now()} : null);
